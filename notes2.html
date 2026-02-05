@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width: 100%;
+            min-height: 600px;
+            background-color: plum;
+            padding-top: 4%;
+            padding-left: 10%;
+            
+        }
+        h1{
+            display: flex;
+            align-items: center;
+            font-size: 35px;
+            font-weight: 600;
+        }
+        h1 img{
+            width: 40px;
+        }
+        button img{
+          width: 20px;  
+          margin-right: 5px;
+        }
+        button{
+            display: flex;
+            align-items: center;
+            background: purple;
+            color: black;
+            font-size: 14px;
+            outline: 0;
+            border: 0;
+            border-radius: 40px;
+            padding: 5px 25px;
+            margin: 10px 0 20px;
+            cursor: pointer;
+        }
+        .input-box{
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            min-height: 100px;
+            background: white;
+            color: gray;
+            padding: 20px;
+            margin: 20px 0;
+            outline: none;
+            border-radius: 5px;
+
+        }
+        .input-box img{
+            width: 25px;
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            cursor: pointer;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><img src="images/note2.png" alt="">Notes</h1>
+        <button class="btn"><img src="images/editicon.png" alt="">Create Notes</button>
+        <div class="notes">
+            <!-- <p contenteditable="true" class="input-box">
+            <img src="images/deleteicon.png" alt="">
+            </p> -->
+        </div>
+    </div>
+
+    <script>
+        const notescontainer=document.querySelector(".notes");
+        const createBtn = document.querySelector(".btn");
+        let notes = document.querySelectorAll(".input-box");
+
+
+        createBtn.addEventListener("click",()=>{
+            let inputBox = document.createElement("p");
+            let img = document.createElement("img");
+            inputBox.className = "input-box";
+            inputBox.setAttribute("contenteditable", "true");
+            img.src = "images/deleteicon.png";
+            notescontainer.appendChild(inputBox).appendChild(img);
+
+        })
+
+        notescontainer.addEventListener("click",function(e){
+            if(e.target.tagName === "IMG"){
+                e.target.parentElement.remove();
+            }
+        })
+
+       
+
+    </script>
+</body>
+</html>

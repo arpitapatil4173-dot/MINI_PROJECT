@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 500px;
+            background: linear-gradient(-45deg, #a1c4fd, #c2e9fb, #fbc2eb, #ffecd2, #96fbc4);
+            background-size: 600% 600%;
+            animation: gradientBG 15s ease infinite;
+            }
+
+           @keyframes gradientBG {
+           0% {background-position: 0% 50%;}
+           50% {background-position: 100% 50%;}
+           100% {background-position: 0% 50%;}
+        }
+        
+        .container{
+            background-color: white; 
+            background-color: whitesmoke;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0px 5px 1px black;
+            width: 400px;
+        
+        }
+        .todo h2{
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+
+        }
+
+        .row{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: white;
+            border-radius: 30px;
+            padding-left: 20px;
+            margin-bottom: 25px;
+            width: 80%;
+        }
+        input{
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 10px ;
+            font-weight: 14px;
+            height: px;
+        }
+        input:hover{
+            font-size: 16px;
+        }
+        
+        button{
+            border: none;
+            outline: none;
+            padding: 10px 40px ;
+            background: orangered;
+            color: white;
+            font-size: 14px;
+            border-radius: 30px;
+            justify-content: center;
+        }
+        button:hover{
+            background-color: red;
+        }
+
+        ul li{
+            list-style: none;
+            font-size: 16px;
+            padding: 12px 8px 12px 35px;
+            user-select: none;
+            cursor: pointer;
+            position: relative;
+        }
+        ul li::before{
+            content: '';
+            position: absolute;
+            height: 20px;
+            width: 18px;
+            border-radius: 50%;
+            background-image:url(images/unchecked.png) ;
+            background-size: cover;
+           content: '';
+            top: 10px;
+            left: 0px;
+            margin: 1px 1px 1px 5px;
+         
+        }
+
+        ul li.checked::after{
+            content: '';
+            position: absolute;
+            height: 12px;
+            width: 12px;
+            background-image: url(images/checked.png);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        ul li.checked{
+            color:black;
+            text-decoration: line-through;
+            
+        }
+        ul li span{
+            position: absolute;
+            right: 0;
+            top: 5px;
+            width: 40px;
+            height: 40px;
+            font-size: 22px;
+            color: black;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+        }
+        ul li span:hover{
+            background: gainsboro;
+        }
+       
+    </style>
+</head>
+<body>
+    <div class="container"> 
+        <div class="todo">
+            <h2>To-Do-List</h2>
+            <div class="row">
+                <input type="text" id="inputBox" placeholder="Add Your Text">
+                <button onclick="addTask()">Add</button>
+            </div>
+
+            <ul id="listcontainer">
+                <!-- <li class="checked">task1</li>
+                <li>task2</li>
+                <li>task3</li> -->
+            </ul>
+        </div>
+
+    </div>
+
+
+
+    <script>
+        const inputbox = document.getElementById("inputBox");
+        const listConatiner=document.getElementById("listcontainer");
+
+        let tasks=[];
+
+        function addTask(){
+            if(inputbox.value===''){
+                alert("You must write something");
+            }
+            else{
+                let list=document.createElement("li")
+                list.innerHTML = inputbox.value;
+                listConatiner.appendChild(list);
+
+                let span=document.createElement("span");
+                span.innerHTML ="\u00d7"; //for add content on span cross icon
+                list.appendChild(span); //display span
+
+                tasks.push(listConatiner.innerHTML);
+            }
+            inputbox.value="";  // after adding value input box is empty
+            saveData(); //add new task...call save data
+        }
+
+        listConatiner.addEventListener("click",function(e){   //for click function
+            if(e.target.tagName==="LI"){
+                e.target.classList.toggle("checked");   //for check
+                saveData();  //check data...call save data
+                
+            }
+            else if(e.target.tagName === "SPAN"){  
+                e.target.parentElement.remove();  
+                saveData();  //for delete...save data
+            }
+        })
+
+
+        //store task
+        function saveData(){
+            localStorage.setItem("data",listConatiner.innerHTML);
+        }
+
+
+        //display data whenever we will open the website again
+        function showTask(){
+            listConatiner.innerHTML = localStorage.getItem("data");
+        }
+        showTask();
+    </script>
+</body>
+</html>

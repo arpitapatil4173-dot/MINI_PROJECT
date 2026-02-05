@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Profile Card</title>
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* Soft pastel animated gradient */
+        background: linear-gradient(-45deg, #a1c4fd, #c2e9fb, #fbc2eb, #ffecd2, #96fbc4);
+background-size: 600% 600%;
+animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .loginpage {
+        background: rgba(255, 255, 255, 0.95); /* Slight transparency to show background */
+        padding: 20px;
+        width: 300px;
+        border-radius: 8px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .loginpage h3 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 25px;
+    }
+
+    .loginpage label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+        font-size: 16px;
+    }
+
+    input {
+        width: 95%;
+        padding: 5px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+
+    input:hover {
+        border: 2px solid #a1c4fd;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #a1c4fd;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        
+    }
+
+    button:hover {
+        background: white;
+        color: black;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="loginpage">
+    <h3>Login Form</h3>
+     
+    <label for="email">Email :</label>
+    <input type="email" id="email" placeholder="Enter email">
+
+    <label for="password">Password :</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button>Login</button>
+</div>
+
+</body>
+</html>

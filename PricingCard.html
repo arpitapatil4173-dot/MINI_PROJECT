@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Pricing Card</title>
+
+<style>
+  body {
+    font-family:  sans-serif;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    height: 500px;
+    background: #acb6e5;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #86fde8, #acb6e5);
+    background: linear-gradient(to right, #86fde8, #acb6e5);
+    margin: 0;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    text-align: center;
+    color: black;
+  }
+
+  .container {
+    display: flex;
+    gap: 20px;
+    
+  }
+
+  .card {
+    background: white;
+    padding: 20px;
+    width: 220px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid black;
+  }
+
+  .card:hover {
+    box-shadow: 0 0 3px 3px black;
+  }
+  .items {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    margin: 10px 0;
+    list-style-type: disc;
+  }
+
+  .items div {
+    margin-bottom: 5px;
+  }
+
+  .price {
+    font-size: 34px;
+    color: orangered;
+    margin: 10px 0;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    background:green;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+  }
+
+  button:hover {
+    background: lightgreen;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Restaurant Pricing Card</h1>  
+
+<div class="container">
+
+  <div class="card">
+    <h2>Veg Thali</h2>
+    <div class="items">
+      <div>Rice</div>
+      <div>Dal</div>
+      <div>Sabzi</div>
+      <div>Chapati</div>
+    </div>
+    <div class="price">₹180</div>
+    <button onclick="order('Veg Thali')">Order Now</button>
+  </div>
+
+  <div class="card">
+    <h2>Cheese Pizza</h2>
+    <div class="items">
+      <div>Cheese</div>
+      <div>Tomato</div>
+      <div>Oregano</div>
+      <div>Olives</div>
+    </div>
+    <div class="price">₹250</div>
+    <button onclick="order('Cheese Pizza')">Order Now</button>
+  </div>
+
+  <div class="card">
+    <h2>Cold Coffee</h2>
+    <div class="items">
+      <div>Milk</div>
+      <div>Coffee</div>
+      <div>Ice</div>
+      <div>Sugar</div>
+    </div>
+    <div class="price">₹120</div>
+    <button onclick="order('Cold Coffee')">Order Now</button>
+  </div>
+
+</div>
+
+<script>
+  function order(itemName) {
+    alert("You clicked Order for " + itemName);
+  }
+</script>
+
+</body>
+</html>

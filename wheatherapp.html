@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheather App</title>
+    <style>
+        body{
+            background: #3C3B3F;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #605C3C, #3C3B3F);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #605C3C, #3C3B3F); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+        }
+        .card{
+            width:69%;
+            
+            max-width: 320px;
+            background: #acb6e5;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #86fde8, #acb6e5);
+    background: linear-gradient(to right, #86fde8, #acb6e5);
+            color: white;
+            margin: 80px auto 0;
+            border-radius: 20px;
+            padding: 40px 35px;
+            text-align: center;
+            box-shadow: 0px 0px 10px 1px black;
+        }
+        .search input{
+            border: 0;
+            outline: 0;
+            background: white;
+           
+            padding: 10px 25px;
+            height :10px;
+            border-radius: 30px;
+            flex: 1;
+            margin-right: 16px;
+            font-size: 18px;
+        }
+        
+        .search button{
+            border: 0;
+            outline: 0;
+            background: white;
+            border-radius: 10px;
+            width: 30px;
+            height: 27px;
+            cursor: pointer;
+        }
+        .search button img{
+            width: 16px;
+        }
+
+        .weather-icon{
+            width: 100px;
+            margin-top: 20px;
+            margin-bottom: 5px;
+
+
+        }
+        .weather h1{
+            font-size: 40px;
+            font-weight: 500;
+            padding: 0px;
+            margin-bottom: 10px;
+            color: black;
+        }
+
+        .weather h2{
+            font-size: 25px;
+            font-weight: 400;
+            margin-top: -10px;
+            padding: 0px;
+            color: black;
+        }
+        .details{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            margin-top: 50px;
+        }
+        .col{
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .col img{
+            width: 40px;
+            height: 70px;
+           margin-left: 0px;
+        }
+
+        .humidity, .wind{
+            font-size: 20px;
+            margin-top: -6px;
+            margin-bottom: 0px;
+            color: black;
+            
+          
+        }
+        
+        p{
+            color: black;
+        }
+        .weather{
+            display: none;
+        }
+
+        .error{
+            text-align: left;
+            margin-left: 10px;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder="Enter City Name" spellcheck="false">
+            <button><img src="/images/search.png" alt=""></button>
+        </div>
+        <div class="error">
+            <p>Invalid city name</p>
+        </div>
+
+        <div class="weather">
+            <img src="images/wheather.png" alt="" class="weather-icon">
+            <h1 class="temp">22°C</h1>
+            <h2 class="city">Gadhinglaj</h2>
+
+            <div class="details">
+                <div class="col">
+                    <img src="images/humidity.png" alt="">
+                    <div>
+                        <p class="humidity">50%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+
+
+                <div class="col">
+                    <img src="images/wind.png" alt="">
+                    <div>
+                        <p class="wind">15 km/kh</p>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+    const apikey = "6dc6c1cdfb80b57e87bbce4de9c64bc3";
+    const apiurl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+    const searchBox = document.querySelector(".search input");
+    const searchBtn = document.querySelector(".search button");
+    const weatherIcon= document.querySelector(".weather-icon");
+
+    async function checkweather(city) {  //weather fetch function
+        const response = await fetch(apiurl + city + '&appid=' + apikey); //fetch data from api
+
+
+        if(response.status == 404){
+            document.querySelector(".error").style.display="block";
+            document.querySelector(".weather").style.display="none";
+        }
+
+        const data = await response.json();  //converts response to json
+        console.log(data);
+
+
+        document.querySelector(".city").innerHTML = data.name;
+        document.querySelector(".temp").innerHTML = Math.round (data.main.temp) + "°C";
+        document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+        document.querySelector(".wind").innerHTML = data.wind.speed + "km/h";
+        
+
+        document.querySelector(".weather").style.display ="block";
+
+    }
+
+    searchBtn.addEventListener("click", ()=>{
+        checkweather(searchBox.value);
+    })
+
+    checkweather();
+
+
+</script>
+
+</body>
+</html>
